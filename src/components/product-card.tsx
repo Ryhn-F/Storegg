@@ -89,7 +89,6 @@ const useStyles = makeStyles((c) =>
       width: "100%",
       aspectRatio: 1,
       backgroundColor: "#fff",
-      marginTop: 10,
     },
     listImage: { width: 80, height: 80, margin: 8 },
     info: { flex: 1, padding: 10, gap: 4 },
