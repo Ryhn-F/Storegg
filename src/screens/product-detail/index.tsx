@@ -1,6 +1,7 @@
 import { Image } from "expo-image";
 import { Stack } from "expo-router";
 import { Check, Coins } from "lucide-react-native";
+import { useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -14,11 +15,14 @@ import { useProduct } from "@/hooks/use-products";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { buy, selectCoins, selectIsOwned, sell } from "@/store/wallet-slice";
 
+import { FullscreenImage } from "./fullscreen-image";
+
 export function ProductDetail({ id }: { id: string }) {
   const { data: product, isPending, isError, error, refetch } = useProduct(id);
   const coins = useAppSelector(selectCoins);
   const owned = useAppSelector(selectIsOwned(Number(id)));
   const dispatch = useAppDispatch();
+  const [fullscreen, setFullscreen] = useState(false);
 
   const header = <Stack.Screen options={{ title: "Product Details" }} />;
 
@@ -50,11 +54,22 @@ export function ProductDetail({ id }: { id: string }) {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       {header}
-      <Image
-        source={product.image}
-        contentFit="contain"
-        style={styles.image}
-        accessibilityLabel={product.title}
+      <Pressable
+        onPress={() => setFullscreen(true)}
+        accessibilityRole="imagebutton"
+        accessibilityLabel={`${product.title}, view fullscreen`}
+      >
+        <Image
+          source={product.image}
+          contentFit="contain"
+          style={styles.image}
+        />
+      </Pressable>
+      <FullscreenImage
+        uri={product.image}
+        label={product.title}
+        visible={fullscreen}
+        onClose={() => setFullscreen(false)}
       />
 
       <View style={styles.body}>

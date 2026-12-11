@@ -15,5 +15,6 @@ export function useProduct(id: number | string) {
   return useQuery({
     queryKey: productKeys.detail(id),
     queryFn: () => fetchProduct(id),
+    retry: false,
   });
 }
