@@ -4,6 +4,7 @@ import { Check, Coins } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { BackButton } from "@/components/back-button";
 import { Skeleton } from "@/components/skeleton";
 import { useProduct } from "@/hooks/use-products";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -18,7 +19,11 @@ export function ProductDetail({ id }: { id: string }) {
   const dispatch = useAppDispatch();
   const [fullscreen, setFullscreen] = useState(false);
 
-  const header = <Stack.Screen options={{ title: "Product Details" }} />;
+  const header = (
+    <Stack.Screen
+      options={{ title: "Product Details", headerLeft: () => <BackButton /> }}
+    />
+  );
 
   if (isPending)
     return (

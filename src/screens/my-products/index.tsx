@@ -2,6 +2,7 @@ import { Link, Stack } from "expo-router";
 import { Coins, Package } from "lucide-react-native";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { BackButton } from "@/components/back-button";
 import { ProductCard } from "@/components/product-card";
 import { useAppSelector } from "@/store/hooks";
 import { selectOwnedProducts } from "@/store/wallet-slice";
@@ -12,7 +13,9 @@ export function MyProducts() {
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: "My Products" }} />
+      <Stack.Screen
+        options={{ title: "My Products", headerLeft: () => <BackButton /> }}
+      />
 
       <View style={styles.header}>
         <View style={styles.summary}>
