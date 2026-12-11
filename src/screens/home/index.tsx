@@ -11,10 +11,9 @@ import {
 } from "react-native";
 
 import { CoinBadge } from "@/components/coin-badge";
+import { ProductCard, ProductCardSkeleton } from "@/components/product-card";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useProducts } from "@/hooks/use-products";
-
-import { ProductCard, ProductCardSkeleton } from "./product-card";
 
 type Layout = "grid" | "list";
 

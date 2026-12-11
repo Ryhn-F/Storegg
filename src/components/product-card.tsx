@@ -1,14 +1,19 @@
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { Coins } from "lucide-react-native";
+import { Check, Coins } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { Product } from "@/api/products";
 import { Skeleton } from "@/components/skeleton";
 
-type Props = { product: Product; layout: "grid" | "list" };
+type Props = {
+  product: Product;
+  layout: "grid" | "list";
+  /** Shows a "✓ Owned" line, for My Products. */
+  owned?: boolean;
+};
 
-export function ProductCard({ product, layout }: Props) {
+export function ProductCard({ product, layout, owned }: Props) {
   const isGrid = layout === "grid";
   return (
     <Pressable
@@ -37,6 +42,12 @@ export function ProductCard({ product, layout }: Props) {
           <Coins size={14} color="#6b7280" />
           <Text style={styles.priceText}>{product.price}</Text>
         </View>
+        {owned && (
+          <View style={styles.price}>
+            <Check size={12} color="#6b7280" />
+            <Text style={styles.category}>Owned</Text>
+          </View>
+        )}
       </View>
     </Pressable>
   );
