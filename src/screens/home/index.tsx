@@ -15,6 +15,8 @@ import { ProductCard, ProductCardSkeleton } from "@/components/product-card";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useProducts } from "@/hooks/use-products";
 
+import { ExitConfirm } from "./exit-confirm";
+
 type Layout = "grid" | "list";
 
 export function Home() {
@@ -32,6 +34,7 @@ export function Home() {
 
   return (
     <View style={styles.screen}>
+      <ExitConfirm />
       <Stack.Screen
         options={{
           title: "Storegg",
