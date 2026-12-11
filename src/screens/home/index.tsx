@@ -39,7 +39,7 @@ export function Home() {
         options={{
           title: "Storegg",
           headerRight: () => (
-            <Link href="/minigame" asChild style={{ marginRight: 20 }}>
+            <Link href="/minigame" asChild>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Coin balance, open Lucky Egg"
