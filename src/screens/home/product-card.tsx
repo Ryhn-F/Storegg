@@ -4,6 +4,7 @@ import { Coins } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { Product } from "@/api/products";
+import { Skeleton } from "@/components/skeleton";
 
 type Props = { product: Product; layout: "grid" | "list" };
 
@@ -38,6 +39,21 @@ export function ProductCard({ product, layout }: Props) {
         </View>
       </View>
     </Pressable>
+  );
+}
+
+/** Same box sizes as ProductCard, so nothing shifts when the real cards arrive. */
+export function ProductCardSkeleton({ layout }: { layout: Props["layout"] }) {
+  const isGrid = layout === "grid";
+  return (
+    <View style={[styles.card, isGrid ? styles.grid : styles.list]}>
+      <Skeleton style={isGrid ? styles.gridImage : styles.listImage} />
+      <View style={styles.info}>
+        <Skeleton style={{ height: 16, width: "80%" }} />
+        {!isGrid && <Skeleton style={{ height: 14, width: "40%" }} />}
+        <Skeleton style={{ height: 16, width: 48 }} />
+      </View>
+    </View>
   );
 }
 

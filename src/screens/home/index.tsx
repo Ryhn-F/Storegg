@@ -2,7 +2,6 @@ import { Link, Stack } from "expo-router";
 import { LayoutGrid, List, Package, Search } from "lucide-react-native";
 import { useState } from "react";
 import {
-  ActivityIndicator,
   FlatList,
   Pressable,
   StyleSheet,
@@ -15,7 +14,7 @@ import { CoinBadge } from "@/components/coin-badge";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useProducts } from "@/hooks/use-products";
 
-import { ProductCard } from "./product-card";
+import { ProductCard, ProductCardSkeleton } from "./product-card";
 
 type Layout = "grid" | "list";
 
@@ -94,7 +93,18 @@ export function Home() {
       </View>
 
       {isPending ? (
-        <ActivityIndicator style={styles.center} />
+        <View
+          style={[styles.listContent, isGrid && styles.skeletonGrid]}
+          accessible
+          accessibilityRole="progressbar"
+          accessibilityLabel="Loading products"
+        >
+          {Array.from({ length: 6 }, (_, i) => (
+            <View key={i} style={isGrid ? styles.gridCell : styles.listCell}>
+              <ProductCardSkeleton layout={layout} />
+            </View>
+          ))}
+        </View>
       ) : isError ? (
         <View style={styles.center}>
           <Text style={styles.muted}>{error.message}</Text>
@@ -193,6 +203,7 @@ const styles = StyleSheet.create({
   toggleButton: { padding: 8, borderRadius: 8, backgroundColor: "#f3f4f6" },
   toggleActive: { backgroundColor: "#1f2937" },
   listContent: { padding: 6 },
+  skeletonGrid: { flexDirection: "row", flexWrap: "wrap" },
   gridCell: { width: "50%", padding: 6 },
   listCell: { padding: 6 },
   center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },

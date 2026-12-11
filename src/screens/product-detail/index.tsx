@@ -2,15 +2,9 @@ import { Image } from "expo-image";
 import { Stack } from "expo-router";
 import { Check, Coins } from "lucide-react-native";
 import { useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { Skeleton } from "@/components/skeleton";
 import { useProduct } from "@/hooks/use-products";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { buy, selectCoins, selectIsOwned, sell } from "@/store/wallet-slice";
@@ -28,10 +22,25 @@ export function ProductDetail({ id }: { id: string }) {
 
   if (isPending)
     return (
-      <>
+      <View
+        style={styles.screen}
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel="Loading product"
+      >
         {header}
-        <ActivityIndicator style={styles.center} />
-      </>
+        <Skeleton style={[styles.image, { borderRadius: 0 }]} />
+        <View style={styles.body}>
+          <Skeleton style={{ height: 14, width: 90 }} />
+          <Skeleton style={{ height: 22, width: "85%" }} />
+          <Skeleton style={{ height: 16, width: "100%" }} />
+          <Skeleton style={{ height: 16, width: "95%" }} />
+          <Skeleton style={{ height: 16, width: "60%" }} />
+          <Skeleton style={{ height: 20, width: 100 }} />
+          <Skeleton style={{ height: 46, borderRadius: 10, marginTop: 6 }} />
+          <Skeleton style={{ height: 48, borderRadius: 10 }} />
+        </View>
+      </View>
     );
 
   if (isError)
