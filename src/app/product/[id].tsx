@@ -1,12 +1,8 @@
-import { Stack } from "expo-router";
-import { Text, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
 
-// TODO: placeholder so Home can link here; build this screen next.
-export default function Placeholder() {
-  return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Stack.Screen options={{ title: "Product Details" }} />
-      <Text>Product Details: coming soon</Text>
-    </View>
-  );
+import { ProductDetail } from "@/screens/product-detail";
+
+export default function ProductDetailRoute() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  return <ProductDetail id={id} />;
 }
