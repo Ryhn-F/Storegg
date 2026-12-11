@@ -12,6 +12,7 @@ import {
 } from "react-native";
 
 import { CoinBadge } from "@/components/coin-badge";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useProducts } from "@/hooks/use-products";
 
 import { ProductCard } from "./product-card";
@@ -19,13 +20,16 @@ import { ProductCard } from "./product-card";
 type Layout = "grid" | "list";
 
 export function Home() {
-  const { data, isPending, isError, error, refetch, isRefetching } = useProducts();
+  const { data, isPending, isError, error, refetch, isRefetching } =
+    useProducts();
   const [query, setQuery] = useState("");
   const [layout, setLayout] = useState<Layout>("grid");
   const isGrid = layout === "grid";
 
+  const debouncedQuery = useDebouncedValue(query);
+
   const products = data?.filter((p) =>
-    p.title.toLowerCase().includes(query.trim().toLowerCase())
+    p.title.toLowerCase().includes(debouncedQuery.trim().toLowerCase()),
   );
 
   return (
@@ -34,8 +38,11 @@ export function Home() {
         options={{
           title: "Storegg",
           headerRight: () => (
-            <Link href="/minigame" asChild>
-              <Pressable accessibilityRole="button" accessibilityLabel="Coin balance, open Lucky Egg">
+            <Link href="/minigame" asChild style={{ marginRight: 20 }}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Coin balance, open Lucky Egg"
+              >
                 <CoinBadge />
               </Pressable>
             </Link>
@@ -68,10 +75,18 @@ export function Home() {
           </Link>
 
           <View style={styles.toggle}>
-            <ToggleButton label="Grid view" active={isGrid} onPress={() => setLayout("grid")}>
+            <ToggleButton
+              label="Grid view"
+              active={isGrid}
+              onPress={() => setLayout("grid")}
+            >
               <LayoutGrid size={16} color={isGrid ? "#fff" : "#6b7280"} />
             </ToggleButton>
-            <ToggleButton label="List view" active={!isGrid} onPress={() => setLayout("list")}>
+            <ToggleButton
+              label="List view"
+              active={!isGrid}
+              onPress={() => setLayout("list")}
+            >
               <List size={16} color={!isGrid ? "#fff" : "#6b7280"} />
             </ToggleButton>
           </View>
@@ -83,7 +98,11 @@ export function Home() {
       ) : isError ? (
         <View style={styles.center}>
           <Text style={styles.muted}>{error.message}</Text>
-          <Pressable accessibilityRole="button" onPress={() => refetch()} style={styles.retry}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => refetch()}
+            style={styles.retry}
+          >
             <Text style={styles.myProductsText}>Try again</Text>
           </Pressable>
         </View>
@@ -98,7 +117,9 @@ export function Home() {
           keyboardDismissMode="on-drag"
           refreshing={isRefetching}
           onRefresh={refetch}
-          ListEmptyComponent={<Text style={[styles.muted, styles.empty]}>No products found</Text>}
+          ListEmptyComponent={
+            <Text style={[styles.muted, styles.empty]}>No products found</Text>
+          }
           renderItem={({ item }) => (
             <View style={isGrid ? styles.gridCell : styles.listCell}>
               <ProductCard product={item} layout={layout} />
@@ -153,7 +174,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   searchInput: { flex: 1, paddingVertical: 10, fontSize: 15, color: "#111827" },
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
   myProducts: {
     flexDirection: "row",
     alignItems: "center",
@@ -173,5 +198,10 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },
   muted: { color: "#6b7280" },
   empty: { textAlign: "center", marginTop: 40 },
-  retry: { backgroundColor: "#1f2937", paddingHorizontal: 16, paddingVertical: 8, borderRadius: 8 },
+  retry: {
+    backgroundColor: "#1f2937",
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 8,
+  },
 });
