@@ -11,11 +11,16 @@ import {
   REHYDRATE,
 } from "redux-persist";
 
+import settings from "./settings-slice";
 import wallet from "./wallet-slice";
 
 export const store = configureStore({
   reducer: {
     wallet: persistReducer({ key: "wallet", storage: AsyncStorage }, wallet),
+    settings: persistReducer(
+      { key: "settings", storage: AsyncStorage },
+      settings,
+    ),
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

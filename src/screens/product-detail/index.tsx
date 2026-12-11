@@ -4,6 +4,8 @@ import { Check, Coins } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { makeStyles, useTheme } from "@/theme";
+
 import { BackButton } from "@/components/back-button";
 import { Skeleton } from "@/components/skeleton";
 import { useProduct } from "@/hooks/use-products";
@@ -13,6 +15,8 @@ import { buy, selectCoins, selectIsOwned, sell } from "@/store/wallet-slice";
 import { FullscreenImage } from "./fullscreen-image";
 
 export function ProductDetail({ id }: { id: string }) {
+  const styles = useStyles();
+  const c = useTheme();
   const { data: product, isPending, isError, error, refetch } = useProduct(id);
   const coins = useAppSelector(selectCoins);
   const owned = useAppSelector(selectIsOwned(Number(id)));
@@ -92,14 +96,14 @@ export function ProductDetail({ id }: { id: string }) {
         <Text style={styles.description}>{product.description}</Text>
 
         <View style={styles.price}>
-          <Coins size={16} color="#374151" />
+          <Coins size={16} color={c.textSecondary} />
           <Text style={styles.priceText}>{product.price} coins</Text>
         </View>
 
         <View style={styles.balance}>
           <Text style={styles.muted}>Your Balance:</Text>
           <View style={styles.price}>
-            <Coins size={14} color="#374151" />
+            <Coins size={14} color={c.textSecondary} />
             <Text style={styles.balanceText}>{coins} coins</Text>
           </View>
         </View>
@@ -107,7 +111,7 @@ export function ProductDetail({ id }: { id: string }) {
         {owned ? (
           <>
             <View style={styles.ownedNote}>
-              <Check size={14} color="#374151" />
+              <Check size={14} color={c.textSecondary} />
               <Text style={styles.muted}>You own this product</Text>
             </View>
             <Pressable
@@ -148,52 +152,59 @@ export function ProductDetail({ id }: { id: string }) {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#fff" },
-  content: { paddingBottom: 32 },
-  center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },
-  image: { width: "100%", aspectRatio: 1, backgroundColor: "#fff" },
-  body: { padding: 16, gap: 10 },
-  category: { fontSize: 12, color: "#6b7280", textTransform: "capitalize" },
-  title: { fontSize: 18, fontWeight: "700", color: "#111827" },
-  description: { fontSize: 14, lineHeight: 20, color: "#4b5563" },
-  price: { flexDirection: "row", alignItems: "center", gap: 6 },
-  priceText: { fontSize: 16, fontWeight: "600", color: "#111827" },
-  balance: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: "#e5e7eb",
-    borderRadius: 10,
-    padding: 12,
-    marginTop: 6,
-  },
-  balanceText: {
-    fontWeight: "600",
-    color: "#111827",
-    fontVariant: ["tabular-nums"],
-  },
-  ownedNote: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: "#e5e7eb",
-    borderRadius: 10,
-    padding: 12,
-  },
-  muted: { color: "#6b7280" },
-  button: {
-    alignItems: "center",
-    backgroundColor: "#1f2937",
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-  },
-  sell: { backgroundColor: "#4b5563" },
-  disabled: { backgroundColor: "#9ca3af" },
-  pressed: { opacity: 0.8 },
-  buttonText: { color: "#fff", fontWeight: "600" },
-});
+const useStyles = makeStyles((c) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: c.card },
+    content: { paddingBottom: 32 },
+    center: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 12,
+    },
+    image: { width: "100%", aspectRatio: 1, backgroundColor: "#fff" },
+    body: { padding: 16, gap: 10 },
+    category: { fontSize: 12, color: c.muted, textTransform: "capitalize" },
+    title: { fontSize: 18, fontWeight: "700", color: c.text },
+    description: { fontSize: 14, lineHeight: 20, color: c.textSecondary },
+    price: { flexDirection: "row", alignItems: "center", gap: 6 },
+    priceText: { fontSize: 16, fontWeight: "600", color: c.text },
+    balance: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: c.border,
+      borderRadius: 10,
+      padding: 12,
+      marginTop: 6,
+    },
+    balanceText: {
+      fontWeight: "600",
+      color: c.text,
+      fontVariant: ["tabular-nums"],
+    },
+    ownedNote: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 6,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: c.border,
+      borderRadius: 10,
+      padding: 12,
+    },
+    muted: { color: c.muted },
+    button: {
+      alignItems: "center",
+      backgroundColor: c.primary,
+      paddingVertical: 14,
+      paddingHorizontal: 16,
+      borderRadius: 10,
+    },
+    sell: { backgroundColor: c.secondary },
+    disabled: { backgroundColor: c.disabled },
+    pressed: { opacity: 0.8 },
+    buttonText: { color: c.onPrimary, fontWeight: "600" },
+  }),
+);

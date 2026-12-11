@@ -1,4 +1,8 @@
-import { createSelector, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import {
+  createSelector,
+  createSlice,
+  type PayloadAction,
+} from "@reduxjs/toolkit";
 
 import type { Product } from "@/api/products";
 import { INITIAL_COINS } from "@/constants";
@@ -37,9 +41,10 @@ export default walletSlice.reducer;
 
 type WithWallet = { wallet: WalletState };
 export const selectCoins = (s: WithWallet) => s.wallet.coins;
-export const selectIsOwned = (id: number) => (s: WithWallet) => id in s.wallet.owned;
+export const selectIsOwned = (id: number) => (s: WithWallet) =>
+  id in s.wallet.owned;
 // Memoized: Object.values makes a new array each call, which would re-render on every store change.
 export const selectOwnedProducts = createSelector(
   [(s: WithWallet) => s.wallet.owned],
-  (owned) => Object.values(owned)
+  (owned) => Object.values(owned),
 );

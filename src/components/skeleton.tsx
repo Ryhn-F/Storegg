@@ -9,8 +9,11 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
+import { useTheme } from "@/theme";
+
 /** Gray placeholder box that pulses while content loads. Size it with `style`. */
 export function Skeleton({ style }: { style?: StyleProp<ViewStyle> }) {
+  const c = useTheme();
   const reduceMotion = useReducedMotion();
   const opacity = useSharedValue(1);
 
@@ -28,7 +31,7 @@ export function Skeleton({ style }: { style?: StyleProp<ViewStyle> }) {
       style={[
         { borderRadius: 6 },
         style,
-        { backgroundColor: "#e5e7eb" },
+        { backgroundColor: c.skeleton },
         pulse,
       ]}
     />

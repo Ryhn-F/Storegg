@@ -9,9 +9,12 @@ import {
   View,
 } from "react-native";
 
+import { makeStyles } from "@/theme";
+
 // Android back on Home would close the app; ask first. iOS has no back-to-exit,
 // and web's BackHandler is a no-op, so this only ever shows on Android.
 export function ExitConfirm() {
+  const styles = useStyles();
   const [visible, setVisible] = useState(false);
 
   useFocusEffect(
@@ -70,26 +73,28 @@ export function ExitConfirm() {
   );
 }
 
-const styles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
-    justifyContent: "center",
-    padding: 32,
-  },
-  card: { backgroundColor: "#fff", borderRadius: 16, padding: 24, gap: 8 },
-  title: { fontSize: 18, fontWeight: "700", color: "#111827" },
-  message: { fontSize: 15, color: "#4b5563" },
-  actions: { flexDirection: "row", gap: 12, marginTop: 16 },
-  button: {
-    flex: 1,
-    paddingVertical: 12,
-    borderRadius: 10,
-    alignItems: "center",
-  },
-  cancel: { backgroundColor: "#f3f4f6" },
-  exit: { backgroundColor: "#1f2937" },
-  pressed: { opacity: 0.7 },
-  cancelText: { fontSize: 15, fontWeight: "600", color: "#111827" },
-  exitText: { fontSize: 15, fontWeight: "600", color: "#fff" },
-});
+const useStyles = makeStyles((c) =>
+  StyleSheet.create({
+    backdrop: {
+      flex: 1,
+      backgroundColor: "rgba(0,0,0,0.5)",
+      justifyContent: "center",
+      padding: 32,
+    },
+    card: { backgroundColor: c.card, borderRadius: 16, padding: 24, gap: 8 },
+    title: { fontSize: 18, fontWeight: "700", color: c.text },
+    message: { fontSize: 15, color: c.textSecondary },
+    actions: { flexDirection: "row", gap: 12, marginTop: 16 },
+    button: {
+      flex: 1,
+      paddingVertical: 12,
+      borderRadius: 10,
+      alignItems: "center",
+    },
+    cancel: { backgroundColor: c.subtle },
+    exit: { backgroundColor: c.primary },
+    pressed: { opacity: 0.7 },
+    cancelText: { fontSize: 15, fontWeight: "600", color: c.text },
+    exitText: { fontSize: 15, fontWeight: "600", color: c.onPrimary },
+  }),
+);

@@ -3,6 +3,8 @@ import { Stack } from "expo-router";
 import { Coins } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import { makeStyles, useTheme } from "@/theme";
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -30,6 +32,8 @@ const randomPrize = () =>
   EGG_PRIZES[Math.floor(Math.random() * EGG_PRIZES.length)];
 
 export function Minigame() {
+  const styles = useStyles();
+  const c = useTheme();
   const dispatch = useAppDispatch();
   const reduceMotion = useReducedMotion();
   const [prize, setPrize] = useState<number | null>(null);
@@ -190,7 +194,7 @@ export function Minigame() {
               key={value}
               style={[styles.chip, value === prize && styles.chipWon]}
             >
-              <Coins size={14} color="#374151" />
+              <Coins size={14} color={c.textSecondary} />
               <Text style={styles.chipText}>{value}</Text>
             </View>
           ))}
@@ -200,50 +204,52 @@ export function Minigame() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#f3f4f6", padding: 16 },
-  game: { flex: 1, alignItems: "center", justifyContent: "center", gap: 8 },
-  title: { fontSize: 18, fontWeight: "700", color: "#111827" },
-  subtitle: { fontSize: 14, color: "#6b7280" },
-  egg: {
-    width: 200,
-    height: 240,
-    marginVertical: 24,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  pressed: { transform: [{ scale: 0.97 }] },
-  hidden: { opacity: 0 },
-  prize: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    backgroundColor: "#facc15",
-    paddingHorizontal: 18,
-    paddingVertical: 10,
-    borderRadius: 999,
-  },
-  prizeText: { fontSize: 18, fontWeight: "800", color: "#1f2937" },
-  rewards: {
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    gap: 12,
-    alignItems: "center",
-    marginBottom: 8,
-  },
-  rewardsTitle: { fontWeight: "600", color: "#111827" },
-  chips: { flexDirection: "row", gap: 10 },
-  chip: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    borderWidth: 1,
-    borderColor: "#e5e7eb",
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  chipWon: { backgroundColor: "#fef9c3", borderColor: "#facc15" },
-  chipText: { fontWeight: "600", color: "#374151" },
-});
+const useStyles = makeStyles((c) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: c.background, padding: 16 },
+    game: { flex: 1, alignItems: "center", justifyContent: "center", gap: 8 },
+    title: { fontSize: 18, fontWeight: "700", color: c.text },
+    subtitle: { fontSize: 14, color: c.muted },
+    egg: {
+      width: 200,
+      height: 240,
+      marginVertical: 24,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    pressed: { transform: [{ scale: 0.97 }] },
+    hidden: { opacity: 0 },
+    prize: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      backgroundColor: "#facc15",
+      paddingHorizontal: 18,
+      paddingVertical: 10,
+      borderRadius: 999,
+    },
+    prizeText: { fontSize: 18, fontWeight: "800", color: "#1f2937" },
+    rewards: {
+      backgroundColor: c.card,
+      borderRadius: 12,
+      padding: 16,
+      gap: 12,
+      alignItems: "center",
+      marginBottom: 8,
+    },
+    rewardsTitle: { fontWeight: "600", color: c.text },
+    chips: { flexDirection: "row", gap: 10 },
+    chip: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+      borderWidth: 1,
+      borderColor: c.border,
+      borderRadius: 8,
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+    },
+    chipWon: { backgroundColor: c.highlight, borderColor: "#facc15" },
+    chipText: { fontWeight: "600", color: c.textSecondary },
+  }),
+);
