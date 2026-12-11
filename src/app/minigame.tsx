@@ -1,12 +1,5 @@
-import { Stack } from "expo-router";
-import { Text, View } from "react-native";
+import { Minigame } from "@/screens/minigame";
 
-// TODO: placeholder so Home can link here; build this screen next.
-export default function Placeholder() {
-  return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Stack.Screen options={{ title: "Lucky Egg" }} />
-      <Text>Lucky Egg</Text>
-    </View>
-  );
+export default function MinigameRoute() {
+  return <Minigame />;
 }
