@@ -52,7 +52,12 @@ const styles = StyleSheet.create({
   grid: { flex: 1 },
   list: { flexDirection: "row", alignItems: "center" },
   pressed: { opacity: 0.7 },
-  gridImage: { width: "100%", aspectRatio: 1, backgroundColor: "#fff" },
+  gridImage: {
+    width: "100%",
+    aspectRatio: 1,
+    backgroundColor: "#fff",
+    marginTop: 10,
+  },
   listImage: { width: 80, height: 80, margin: 8 },
   info: { flex: 1, padding: 10, gap: 4 },
   title: { fontSize: 14, fontWeight: "600", color: "#111827" },
