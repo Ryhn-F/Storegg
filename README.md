@@ -4,8 +4,8 @@ A mini marketplace app built with Expo and React Native. Users get a coin balanc
 [Fake Store API](https://fakestoreapi.com), buy and sell products with coins, and earn more coins by cracking eggs
 in the **Lucky Egg** minigame.
 
-- **Author:** Reyhan Firdaus
-- **NIM:** _[fill in]_
+- **Author:** Muhammad Rayhan Firdaus
+- **NIM:** 3002816040
 
 ---
 
@@ -52,17 +52,17 @@ in the **Lucky Egg** minigame.
 
 ## Additional features
 
-| Feature | What it does | Where |
-|---|---|---|
-| **Fetch API using TanStack Query** | All API calls go through TanStack Query (`useQuery`), which handles loading, errors, caching and refetching. Data that was already loaded is cached and shows instantly. | `src/hooks/use-products.ts`, `src/api/products.ts` |
-| **Skeleton loading** | While data loads, grey pulsing boxes in the shape of the real content are shown instead of a spinner, on Home (grid and list) and Product Detail. The pulse is turned off when the phone's *Reduce Motion* setting is on. | `src/components/skeleton.tsx` |
-| **Debounced search** | The search waits until the user stops typing for 300 ms before filtering, instead of filtering on every key press. | `src/hooks/use-debounced-value.ts` |
-| **Show image in fullscreen** | Tapping the product image in Product Detail opens it fullscreen on a black background. Tap again, tap the ✕ button, or press Android back to close it. | `src/screens/product-detail/fullscreen-image.tsx` |
-| **Pinch to zoom** | In the fullscreen image: pinch to zoom up to 4×, drag to move around while zoomed, and double tap to zoom to 2.5× and back. Dragging stops at the edges of the image. | `src/screens/product-detail/fullscreen-image.tsx` |
-| **Egg cracking animation** | The first tap makes the egg wobble a little. The second tap shakes it harder, then it cracks with a small pop and the "+N coins!" prize springs in. Taps are ignored while an animation is playing, and there is a 3-second countdown before the next egg. | `src/screens/minigame/index.tsx` |
-| **Exit confirm modal** | On Android, pressing back on the Home screen asks *"Are you sure you want to close Storegg?"* with **Cancel** and **Exit** buttons, instead of closing the app right away. | `src/screens/home/exit-confirm.tsx` |
-| **Dark mode support** | Every screen, the header and the status bar have a light and a dark color set. All colors come from one theme file. | `src/theme.ts` |
-| **Dark / light mode switcher** | A button next to the coin balance on Home lets the user choose **Light**, **Dark** or **System** (follow the phone's setting). The choice is saved on the device. | `src/components/theme-switcher.tsx`, `src/store/settings-slice.ts` |
+| Feature                            | What it does                                                                                                                                                                                                                                               | Where                                                              |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **Fetch API using TanStack Query** | All API calls go through TanStack Query (`useQuery`), which handles loading, errors, caching and refetching. Data that was already loaded is cached and shows instantly.                                                                                   | `src/hooks/use-products.ts`, `src/api/products.ts`                 |
+| **Skeleton loading**               | While data loads, grey pulsing boxes in the shape of the real content are shown instead of a spinner, on Home (grid and list) and Product Detail. The pulse is turned off when the phone's _Reduce Motion_ setting is on.                                  | `src/components/skeleton.tsx`                                      |
+| **Debounced search**               | The search waits until the user stops typing for 300 ms before filtering, instead of filtering on every key press.                                                                                                                                         | `src/hooks/use-debounced-value.ts`                                 |
+| **Show image in fullscreen**       | Tapping the product image in Product Detail opens it fullscreen on a black background. Tap again, tap the ✕ button, or press Android back to close it.                                                                                                     | `src/screens/product-detail/fullscreen-image.tsx`                  |
+| **Pinch to zoom**                  | In the fullscreen image: pinch to zoom up to 4×, drag to move around while zoomed, and double tap to zoom to 2.5× and back. Dragging stops at the edges of the image.                                                                                      | `src/screens/product-detail/fullscreen-image.tsx`                  |
+| **Egg cracking animation**         | The first tap makes the egg wobble a little. The second tap shakes it harder, then it cracks with a small pop and the "+N coins!" prize springs in. Taps are ignored while an animation is playing, and there is a 3-second countdown before the next egg. | `src/screens/minigame/index.tsx`                                   |
+| **Exit confirm modal**             | On Android, pressing back on the Home screen asks _"Are you sure you want to close Storegg?"_ with **Cancel** and **Exit** buttons, instead of closing the app right away.                                                                                 | `src/screens/home/exit-confirm.tsx`                                |
+| **Dark mode support**              | Every screen, the header and the status bar have a light and a dark color set. All colors come from one theme file.                                                                                                                                        | `src/theme.ts`                                                     |
+| **Dark / light mode switcher**     | A button next to the coin balance on Home lets the user choose **Light**, **Dark** or **System** (follow the phone's setting). The choice is saved on the device.                                                                                          | `src/components/theme-switcher.tsx`, `src/store/settings-slice.ts` |
 
 Other small extras:
 
@@ -76,16 +76,16 @@ Other small extras:
 
 ## Tech stack
 
-| Purpose | Library |
-|---|---|
-| Framework | Expo SDK 58, React Native 0.88, React 19, TypeScript |
-| Navigation | Expo Router (built on React Navigation) |
-| API fetching and caching | TanStack Query v5, with the built-in `fetch` |
-| App state (coins, owned products, theme) | Redux Toolkit + React Redux |
-| Saving state on the device | redux-persist + AsyncStorage |
-| Animations and gestures | Reanimated 4, Gesture Handler 3 |
-| Images | expo-image |
-| Icons | lucide-react-native (+ react-native-svg) |
+| Purpose                                  | Library                                              |
+| ---------------------------------------- | ---------------------------------------------------- |
+| Framework                                | Expo SDK 58, React Native 0.88, React 19, TypeScript |
+| Navigation                               | Expo Router (built on React Navigation)              |
+| API fetching and caching                 | TanStack Query v5, with the built-in `fetch`         |
+| App state (coins, owned products, theme) | Redux Toolkit + React Redux                          |
+| Saving state on the device               | redux-persist + AsyncStorage                         |
+| Animations and gestures                  | Reanimated 4, Gesture Handler 3                      |
+| Images                                   | expo-image                                           |
+| Icons                                    | lucide-react-native (+ react-native-svg)             |
 
 ---
 
